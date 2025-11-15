@@ -1,0 +1,48 @@
+graph TD
+    subgraph INPUT
+        SPI_Kontrak[Kelemahan SPI Kontrak & Pengawasan]
+    end
+
+    subgraph PROSES
+        MYC_Project[Pelaksanaan Proyek MYC Infrastruktur Jalan]
+        BPK_Audit[Audit Kinerja BPK TA 2023]
+    end
+
+    subgraph OUTPUT
+        Deviasi[Deviasi Kontrak (Kekurangan Volume & Mutu)]
+        Kerugian[Potensi Kerugian Keuangan (Rp138,86 M)]
+    end
+
+    subgraph OUTCOME
+        Aset_KDP[Implikasi: Overstatement Aset KDP]
+        Akuntabilitas[Rendahnya Akuntabilitas Publik]
+    end
+
+    subgraph UMPAN_BALIK
+        APIP[Penguatan APIP & Tindak Lanjut BPK]
+    end
+
+    % Alur Utama (Sebab-Akibat)
+    SPI_Kontrak -- Memicu --> MYC_Project;
+    MYC_Project --> Deviasi;
+    Deviasi --> Kerugian;
+    Kerugian --> Akuntabilitas;
+    Kerugian --> Aset_KDP;
+    
+    % Audit Kinerja sebagai Mekanisme Deteksi
+    BPK_Audit -- Mendeteksi --> Deviasi;
+    BPK_Audit -- Menghasilkan --> Kerugian;
+
+    % Implikasi & Umpan Balik
+    Akuntabilitas --> APIP;
+    APIP -- Mendorong Perbaikan --> SPI_Kontrak;
+    
+    % Styling untuk menonjolkan Temuan BPK
+    linkStyle 0 stroke:#FF4500,stroke-width:2px;
+    linkStyle 1 stroke:#FF4500,stroke-width:2px;
+    linkStyle 2 stroke:#FF4500,stroke-width:2px;
+    linkStyle 3 stroke:#FF4500,stroke-width:2px;
+    linkStyle 4 stroke:#006400,stroke-width:2px;
+    linkStyle 5 stroke:#006400,stroke-width:2px;
+    linkStyle 6 stroke:#00008B,stroke-width:2px;
+    linkStyle 7 stroke:#00008B,stroke-width:2px;
